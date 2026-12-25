@@ -1,0 +1,113 @@
+; FDesk is a SpIDE project
+project "FDesk"
+version "2.0"
+type c
+forms 1
+kind documents
+multitask 1
+init desk_start
+file "DESK.FRM"
+file "FOLDER.FRM"
+file "PICS.FRM"
+file "BUTTONS.FRM"
+file "DOCK.FRM"
+file "DOCKED.FRM"
+file "APPS.FRM"
+file "INFO.FRM"
+file "DISK.FRM"
+file "PREFS.FRM"
+file "COLOURS.FRM"
+file "BUSY.FRM"
+file "VIEW.FRM"
+file "ACTIONS.FRM"
+file "ACTION.FRM"
+file "PRESS.FRM"
+file "COMMAND.FRM"
+file "BARS.FRM"
+file "WHEN.FRM"
+file "ABOUT.FRM"
+file "DESK.C"
+file "FOLDERS.C"
+file "ACTIONS.C"
+file "EDIT.C"
+file "DOCK.C"
+file "JOBS.C"
+file "OPEN.C"
+file "INFO.C"
+file "VIEW.C"
+file "LAYOUT.C"
+file "PORT.C"
+menu "File"
+ item "Open" click=m_action
+ item "Show the contents" click=m_action
+ item "Information" click=m_action
+ item "Rename" click=m_action
+ line
+ item "New folder" click=m_action
+ item "New window" click=m_action
+ item "Put on the desktop" click=m_action
+ line
+ item "Quit" click=m_action
+menu "Edit"
+ item "Cut" click=m_action
+ item "Clip" click=m_action
+ item "Paste" click=m_action
+ item "Choose all" click=m_action
+ item "Choose none" click=m_action
+ item "Choose others" click=m_action
+ item "Choose like" click=m_action
+ line
+ item "Trash" click=m_action
+ item "Empty the trash" click=m_action
+menu "Folder"
+ item "Copy" click=m_action
+ item "Move" click=m_action
+ item "Copy as" click=m_action
+ item "Move as" click=m_action
+ item "Duplicate" click=m_action
+ line
+ item "Swap" click=m_action
+ item "Same folder" click=m_action
+ line
+ item "Parent" click=m_action
+ item "Disks" click=m_action
+ item "Go to" click=m_action
+ line
+ item "Look again" click=m_action
+menu "View"
+ item "As a list" click=m_action
+ item "As icons" click=m_action
+ line
+ item "By name" click=m_action
+ item "By size" click=m_action
+ item "By date" click=m_action
+ line
+ item "Hidden files" click=m_action
+ item "Tidy the desktop" click=m_action
+menu "Actions"
+ item "Pack" click=m_action
+ item "Unpack" click=m_action
+ item "" click=m_action
+ item "" click=m_action
+ item "" click=m_action
+ item "" click=m_action
+ item "" click=m_action
+ item "" click=m_action
+ item "" click=m_action
+ line
+ item "Actions" click=m_action
+ item "Bars" click=m_action
+ item "Mouse and files" click=m_action
+ item "Buttons" click=m_action
+ item "Dock" click=m_action
+ item "Programs in the dock" click=m_action
+ line
+ item "Preferences" click=m_action
+ item "Colours" click=m_action
+ item "Theme..." click=theme_choose
+ item "Save the desktop" click=m_action
+menu "Window"
+ item "Tile" click=m_action
+ item "Cascade" click=m_action
+ item "Next" click=m_action
+ item "Close" click=m_action
