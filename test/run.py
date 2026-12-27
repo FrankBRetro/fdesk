@@ -201,10 +201,10 @@ class FDesk(unittest.TestCase):
         self.assertNotIn(b'Papers', self.get('FDESK.DSK'))
 
     def test_layout_comes_back(self):
-        self.put('FDESK.DSK', 'trash 8 312\r\ndrive 200 100 D:\\\r\nicon 300 200 C:\\README.TXT\r\nicon 300 300 C:\\NOT.THERE\r\nwindow 1 40 60 420 240 C:\\DOCS\\\r\nwindow 0 90 120 500 220 C:\\\r\nwindow 0 90 120 500 220 C:\\GONE\\\r\n')
+        self.put('FDESK.DSK', 'trash 8 312\r\ndrive 200 100 D:\\\r\nicon 300 200 C:\\README.TXT\r\nicon 300 300 C:\\NOT.THERE\r\nwindow 1 39 60 420 240 C:\\DOCS\\\r\nwindow 0 87 120 500 220 C:\\\r\nwindow 0 90 120 500 220 C:\\GONE\\\r\n')
         self.run_('expect C:\\DOCS\nexpect SOURCE\nshot a.ppm\nkey ^Q\n')
         s = self.get('FDESK.DSK').decode()
-        for l in 'trash 8 312', 'drive 200 100 D:\\', 'icon 300 200 C:\\README.TXT', 'window 1 40 60 420 240 C:\\DOCS\\', 'window 0 90 120 500 220 C:\\\r':
+        for l in 'trash 8 312', 'drive 200 100 D:\\', 'icon 300 200 C:\\README.TXT', 'window 1 39 60 420 240 C:\\DOCS\\', 'window 0 87 120 500 220 C:\\\r':
             self.assertIn(l, s)
         self.assertNotIn('NOT.THERE', s)
         self.assertNotIn('GONE', s)
