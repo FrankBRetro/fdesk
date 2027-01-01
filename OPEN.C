@@ -96,7 +96,7 @@ static const char *kind_does(const char *path)
     return NULL;
 }
 
-/* SpriNTtoDOS: the launcher's list says which program opens which files, in APPS.INF. 1: it has been started */
+/* SpriNTtoDOS: the launcher's list says which program opens which files, in EMUDESK.INF. 1: it has been started */
 static int installed(const char *path)
 {
     char name[ROOM], *t, *p, *q, *e = strrchr(file_name(path), '.');
@@ -107,7 +107,7 @@ static int installed(const char *path)
     {
         return 0;
     }
-    sprintf(name, "%.100s\\APPS.INF", home);
+    sprintf(name, "%.100s\\EMUDESK.INF", home);
     h = (int)Fopen(name, 0);
     if (h < 0)
     {
