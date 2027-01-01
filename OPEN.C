@@ -96,6 +96,55 @@ static const char *kind_does(const char *path)
     return NULL;
 }
 
+/* SpriNTtoDOS: the launcher's list says which program opens which files, in APPS.INF. 1: it has been started */
+static int installed(const char *path)
+{
+    char name[ROOM], *t, *p, *q, *e = strrchr(file_name(path), '.');
+    const char *home = getenv("SPRINTDIR");
+    int h, done = 0;
+    long n;
+    if (!e || !home)
+    {
+        return 0;
+    }
+    sprintf(name, "%.100s\\APPS.INF", home);
+    h = (int)Fopen(name, 0);
+    if (h < 0)
+    {
+        return 0;
+    }
+    n = Fseek(0L, h, 2);
+    Fseek(0L, h, 0);
+    t = n > 0 ? malloc(n + 1) : NULL;
+    if (t)
+    {
+        n = Fread(h, n, t);
+        t[n < 0 ? 0 : n] = 0;
+        for (p = strtok(t, "\r\n"); p && !done; p = strtok(NULL, "\r\n"))     /* #G 04 06 C:\...\FVIEW.APP@ *.GIF@ ... */
+        {
+            q = strchr(p, '@');
+            if (strlen(p) < 12 || p[0] != '#' || !q || strncmp(q, "@ *", 3))
+            {
+                continue;
+            }
+            *q = 0;
+            q += 3;
+            if (strchr(q, '@'))
+            {
+                *strchr(q, '@') = 0;
+                if (!stricmp(q, e) && file_is_program(p + 9))
+                {
+                    start_with(p + 9, path);
+                    done = 1;
+                }
+            }
+        }
+        free(t);
+    }
+    Fclose(h);
+    return done;
+}
+
 void open_path(const char *path)
 {
     char b[200], pattern[12];
@@ -126,6 +175,10 @@ void open_path(const char *path)
     if (does)
     {
         what_do(does, path, NULL, NULL);
+        return;
+    }
+    if (installed(path))
+    {
         return;
     }
     if (!e || picture_of(path) == picture_of("A.TXT") || picture_of(path) == picture_of("A.C") || ends(path, ".IMG"))
